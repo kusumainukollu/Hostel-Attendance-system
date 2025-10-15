@@ -1,0 +1,2 @@
+[16-Mar-2025 06:54:42 Europe/Berlin] Fetching rooms for block: Delight
+[16-Mar-2025 06:54:42 Europe/Berlin] Fetched rooms: [{"room_no":""},{"room_no":"101"},{"room_no":"102"},{"room_no":"103"},{"room_no":"104"},{"room_no":"107"},{"room_no":"108"},{"room_no":"201"},{"room_no":"204"},{"room_no":"301"},{"room_no":"401"}]

@@ -1,0 +1,63 @@
+<form method="post">
+    <label for="role">Select Role:</label>
+    <select name="role" id="role" required onchange="toggleFields()">
+        <option value="">Select Role</option>
+        <option value="student">Student</option>
+        <option value="admin">Admin</option>
+        <option value="warden">Warden</option>
+    </select>
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
+
+    <label for="mobile">Mobile Number:</label>
+    <input type="text" id="mobile" name="mobile" required pattern="[0-9]{10}" title="Enter a valid 10-digit number.">
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+
+    <!-- Student Fields -->
+    <div id="studentFields" class="hidden">
+        <label for="student_id">Student ID:</label>
+        <input type="text" id="student_id" name="student_id" required>
+
+        <label for="year">Year of Study:</label>
+        <input type="text" id="year" name="year" required>
+
+        <label for="branch">Branch:</label>
+        <input type="text" id="branch" name="branch" required>
+
+        <label for="student_block">Block Name:</label>
+        <select name="student_block" id="student_block">
+            <option value="Delight">Delight</option>
+            <option value="Elite">Elite</option>
+            <option value="Priyadarshini">Priyadarshini</option>
+        </select>
+
+        <label for="room_no">Room Number:</label>
+        <input type="text" id="room_no" name="room_no" required>
+    </div>
+
+    <!-- Warden Fields -->
+    <div id="wardenFields" class="hidden">
+        <label for="warden_block">Assigned Block:</label>
+        <select name="warden_block" id="warden_block" required>
+            <option value="Delight">Delight</option>
+            <option value="Elite">Elite</option>
+            <option value="Priyadarshini">Priyadarshini</option>
+        </select>
+    </div>
+
+    <!-- Admin Fields -->
+    <div id="adminFields" class="hidden">
+        <p><strong>Note:</strong> Admin registration requires no additional details.</p>
+    </div>
+
+    <input type="submit" value="Register" class="button">
+<button onclick="window.location.href='index.php'">🏠 Back to Home</button>
+
+</form>
+

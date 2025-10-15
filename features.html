@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features | Hostel Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Function to display content when a feature is clicked
+            document.querySelectorAll('.feature-option').forEach(option => {
+                option.addEventListener('click', function () {
+                    const feature = this.getAttribute('data-feature');
+                    displayFeatureContent(feature);
+                });
+            });
+
+            function displayFeatureContent(feature) {
+                const contentDiv = document.getElementById('feature-content');
+                let content = '';
+
+                // Switch content based on the selected feature
+                switch (feature) {
+                    case 'attendance':
+                        content = `<h3>Automated Attendance</h3>
+                                   <p>Here is the student attendance information:</p>
+                                   <table>
+                                       <tr><th>Name</th><th>Status</th></tr>
+                                       <tr><td>John Doe</td><td>Present</td></tr>
+                                       <tr><td>Jane Smith</td><td>Absent</td></tr>
+                                   </table>`;
+                        break;
+                    case 'leave':
+                        content = `<h3>Leave Management</h3>
+                                   <p>Here is the leave application data:</p>
+                                   <table>
+                                       <tr><th>Name</th><th>Leave Status</th></tr>
+                                       <tr><td>John Doe</td><td>Approved</td></tr>
+                                       <tr><td>Jane Smith</td><td>Pending</td></tr>
+                                   </table>`;
+                        break;
+                    case 'reports':
+                        content = `<h3>Reports & Analytics</h3>
+                                   <p>Here is the report of hostel performance:</p>
+                                   <table>
+                                       <tr><th>Student</th><th>Performance</th></tr>
+                                       <tr><td>John Doe</td><td>Excellent</td></tr>
+                                       <tr><td>Jane Smith</td><td>Good</td></tr>
+                                   </table>`;
+                        break;
+                    default:
+                        content = `<p>Select a feature to see the details.</p>`;
+                }
+
+                contentDiv.innerHTML = content;
+            }
+        });
+    </script>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+            </li>
+        </ul>
+    </nav>
+    
+    <header>
+        <h1>Our Features</h1>
+        <p>Click on a feature to view student information.</p>
+    </header>
+    
+    <section id="features" class="features">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-fingerprint"></i>
+            </div>
+            <h2 class="feature-option" data-feature="attendance">Automated Attendance</h2>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <h2 class="feature-option" data-feature="leave">Leave Management</h2>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h2 class="feature-option" data-feature="reports">Reports & Analytics</h2>
+        </div>
+    </section>
+
+    <!-- Section to display dynamic content -->
+    <section id="feature-content">
+        <p>Select a feature to see the details.</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Hostel Management System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

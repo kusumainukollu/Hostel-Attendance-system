@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vignan University</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color:#8B4513;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+
+        .university-name {
+            font-size: 5rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .letter {
+            display: inline-block;
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in-out forwards;
+            margin: 0 2px; /* Reduce margin for closer spacing */
+        }
+
+        .subtext {
+            font-size: 1.5rem;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome<span style="opacity: 0;"> </span>to</h1>
+        <div class="university-name">
+            <span class="letter">V</span>
+            <span class="letter">i</span>
+            <span class="letter">g</span>
+            <span class="letter">n</span>
+            <span class="letter">a</span>
+            <span class="letter">n</span>
+            <span class="letter"> </span>
+            <span class="letter">U</span>
+            <span class="letter">n</span>
+            <span class="letter">i</span>
+            <span class="letter">v</span>
+            <span class="letter">e</span>
+            <span class="letter">r</span>
+            <span class="letter">s</span>
+            <span class="letter">i</span>
+            <span class="letter">t</span>
+            <span class="letter">y</span>
+        </div>
+        <p class="subtext">Building Young India</p>
+    </div>
+
+    <script>
+        const letters = document.querySelectorAll('.letter');
+        let i = 0;
+
+        function revealLetter() {
+            letters[i].style.animationDelay = `${i * 0.2}s`;
+            i++;
+
+            if (i < letters.length) {
+                setTimeout(revealLetter, 200);
+            } else {
+                // Redirect to home page after animation completes
+                setTimeout(() => {
+                    window.location.href = "home.html"; // Replace "home.html" with the actual URL
+                }, 1000); // Delay for a brief moment after animation
+            }
+        }
+
+        revealLetter();
+    </script>
+
+</body>
+</html>
